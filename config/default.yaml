@@ -1,0 +1,33 @@
+# Default configuration for single-file deduplication pipeline
+#
+# Adjust these parameters based on your dataset size and available resources.
+
+# Path to the input flat binary file to deduplicate
+data_file: "data/input.bin"
+
+# Path for the deduplicated output file
+output_file: "data/output_deduped.bin"
+
+# Minimum duplicate substring length in bytes.
+# The original paper uses 50 tokens = 100 bytes for untokenized text.
+# For tokenized text (uint16), use half this value.
+length_threshold: 100
+
+# Number of threads for parallel operations.
+# Set to the number of CPU cores available for best performance.
+num_threads: 8
+
+# Directory to store intermediate cache files (dups/sizes from self-similar step)
+cache_dir: "/tmp/dedup_cache"
+
+# Path to the compiled Rust binary
+rust_binary: "./rust_core/target/release/dedup_dataset"
+
+# Suffix array construction settings
+suffix_array:
+  # Overlap in bytes between chunks during parallel construction.
+  # Must match HACKSIZE in the Rust code (100000).
+  chunk_overlap: 100000
+
+  # Temporary directory for merge output
+  merge_tmp_dir: "tmp"

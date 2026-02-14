@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Rust
+rust_core/target/
+rust_core/Cargo.lock
+
+# Data files
+*.table.bin
+*.part.*
+*.byterange
+*.size
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Virtual environments
+venv/
+.env/
+
+# Cache
+/tmp/
+cache/
